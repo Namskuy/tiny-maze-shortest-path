@@ -1,9 +1,6 @@
 import os
-i=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
-a=open(i+'/'+os.listdir(i)[0]).read().split()[1:]
-while a:
- R,C=map(int,a[:2]);del a[:2]
- g='#'.join(a[:R]+['#'*C]);del a[:R]
- s,t=map(g.find,'ES');d=0;v=F={s}
- while F and t not in F:F={j for x in F for j in(x-1,x+1,x-C-1,x+C+1)if g[j]>'#'}-v;v|=F;d+=1
- print(d*(t in F)or-1,file=open(o+'/'+os.listdir(i)[0][:-2]+'out','a'))
+i=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output');n=os.listdir(i)[0];a=iter(open(i+'/'+n).read().split())
+for _ in range(int(next(a))):
+ r=int(next(a));c=int(next(a));s='#'+'#'.join(next(a)for _ in range(r))+'#'*(c+1);S,E=map(s.find,'SE');v=f={E};d=0
+ while S not in f and f:d+=1;f={y for x in f for y in(x-1,x+1,x-c-1,x+c+1)if s[y]>'#'}-v;v|=f
+ print(f and d or-1,file=open(o+'/'+n[:-2]+'out','a'))
